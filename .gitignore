@@ -1,0 +1,25 @@
+# Directorios de Python
+__pycache__/
+
+# Entornos virtuales
+venv/
+env/
+
+# Archivos de logs
+logs/
+
+# Archivos de datos
+# Puedes añadir aquí cualquier archivo de datos que no quieras subir al repositorio
+data/
+
+# Archivos de SQL que podrían ser específicos de un entorno
+sql/
+
+# Archivos de pruebas
+tests/
+
+# Archivos de configuración y credenciales
+# Si tienes algún archivo de configuración sensible, como credenciales, es buena idea ignorarlo.
+# Por ejemplo:
+# config.ini
+# .env
