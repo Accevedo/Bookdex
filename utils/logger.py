@@ -9,12 +9,20 @@ def setup_logger(name="bookdex"):
     logger.setLevel(logging.DEBUG)
 
     # Evitar duplicados si se llama varias veces
-    if not logger.handlers:
+    if not logger.handlers and name != "database":
         log_path = LOGS_DIR / "bookdex.log"
         file_handler = logging.FileHandler(log_path, encoding='utf-8')
         formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
         file_handler.setFormatter(formatter)
 
+        logger.addHandler(file_handler)
+
+
+    if name == 'database':
+        log_path = LOGS_DIR / "database.log"
+        file_handler = logging.FileHandler(log_path, encoding="utf-8")
+        formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
+        file_handler.setFormatter(formatter)
         logger.addHandler(file_handler)
 
     return logger
